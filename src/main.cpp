@@ -6,6 +6,7 @@
      (IR Exit Nhe / IR Exit Nang) -> Cap nhat san luong & Publish MQTT
 
    Board   : ESP32 DevKit V1 (Wokwi / Hardware)
+   Cau hinh: include/config.h
    Thu vien: HX711 (bogde/HX711), ESP32Servo, PubSubClient, ArduinoJson (v7)
    ============================================================================ */
 
@@ -17,87 +18,19 @@
 #include <ESP32Servo.h>
 #include <esp_sleep.h>
 #include <esp_wifi.h>
+#include <math.h>
 
-// ---------------- CAU HINH MANG & MQTT (TANG 2) ----------------
-const char* WIFI_SSID     = "Wokwi-GUEST";
-const char* WIFI_PASSWORD = "";
-const int   WIFI_CHANNEL  = 6;  // Kenh 6 giup ket noi nhanh hon tren Wokwi
-
-const char* MQTT_BROKER   = "broker.hivemq.com";
-const int   MQTT_PORT     = 1883;
-
-// MQTT Topics chuan (khop 100% voi Node-RED Flow)
-const char* TOPIC_TELEMETRY = "iot44/pkgsort/telemetry"; // Uplink: ket qua tung kien
-const char* TOPIC_STATE     = "iot44/pkgsort/state";     // Uplink: trang thai & heartbeat
-const char* TOPIC_ALERT     = "iot44/pkgsort/alert";     // Uplink: canh bao su co
-const char* TOPIC_CMD       = "iot44/pkgsort/cmd";       // Downlink: lenh dieu khien tu xa
-
-// ---------------- PIN MAPPING (KHOP 100% VOI diagram.json) ----------------
-#define HX711_DOUT        16   // Loadcell HX711 Data
-#define HX711_SCK         4    // Loadcell HX711 Clock
-
-#define IR_ENTRY_PIN      17   // IR cua Entry (sau tram can)
-#define IR_EXIT_LIGHT_PIN 19   // IR cua Exit tuyen NHE
-#define IR_EXIT_HEAVY_PIN 26   // IR cua Exit tuyen NANG
-
-#define SERVO_PIN         13   // Servo gat dinh tuyen (SG90)
-#define LED_CONVEYOR      27   // LED vang: mo phong bang tai (HIGH = dang chay)
-#define LED_LIGHT         32   // LED xanh: tuyen NHE
-#define LED_HEAVY         33   // LED do  : tuyen NANG
-#define BUZZER_PIN        14   // Coi canh bao qua tai / ket / sai tuyen
-
-// ---------------- CAU HINH MUC KICH HOAT CAM BIEN IR ----------------
-// Tren Wokwi (diagram.json): wokwi-slide-switch mac dinh ben TRAI (GND = LOW).
-// Gat sang PHAI (3V3 = HIGH) de gia lap co kien di qua -> IR_ACTIVE_LEVEL = HIGH.
-// Khi lap phan cung that (module FC-51 / E18-D80NK active-low): doi thanh LOW.
-#define IR_ACTIVE_LEVEL HIGH
-
-// ---------------- THONG SO HE THONG & HIEU CHUAN ----------------
-float CALIBRATION_FACTOR       = 2100.0f / 5000.0f;  // 0.42 (da calibrate cho Wokwi HX711 5kg)
-
-const float PRESENCE_WEIGHT_G  = 20.0f;    // > 20g => phat hien co kien tren tram can
-const float REMOVED_WEIGHT_G   = 50.0f;    // < 50g => kien da roi khoi ban can
-const float DRIFT_NEG_LIMIT_G  = -15.0f;   // AF-4: troi am < -15g -> tu dong tare
-
-// Nguong phan loai DONG (co the thay doi tu xa qua MQTT Downlink)
-float weightThresholdG         = 500.0f;   // < 500g: NHE, >= 500g: NANG
-float maxWeightG               = 5000.0f;  // >= 5000g: QUA TAI
-
-// Goc quay Servo
-const int SERVO_ANGLE_LIGHT    = 45;
-const int SERVO_ANGLE_HEAVY    = 135;
-const int SERVO_ANGLE_IDLE     = 90;
-
-// Timer Non-blocking (millis)
-const unsigned long STABILIZE_MS            = 300;
-const unsigned long EXIT_SETTLE_MS          = 500;
-const unsigned long ENTRY_TIMEOUT_MS        = 10000;  // 10s khong qua Entry -> JAM_ENTRY
-const unsigned long EXIT_TIMEOUT_MS         = 10000;  // 10s khong toi Exit  -> JAM_EXIT
-const unsigned long OVERLOAD_PRINT_INTERVAL = 1500;
-const unsigned long SETTLE_REMIND_INTERVAL  = 2000;
-const unsigned long DRIFT_CHECK_MS          = 3000;
-const unsigned long MQTT_RECONNECT_MS       = 5000;
-const unsigned long HEARTBEAT_INTERVAL_MS   = 5000;
-
-// ---------------- CHE DO TIET KIEM NANG LUONG (ECO / MODEM & LIGHT SLEEP) ----------------
-// false (mac dinh cho Wokwi + MQTT giu ket noi): CPU 80MHz + Wi-Fi WIFI_PS_MAX_MODEM + dung bang tai + nghi 200ms
-// true (phan cung that / khong can giu MQTT lien tuc): goi them esp_light_sleep_start() 200ms
-const bool          USE_FORCED_LIGHT_SLEEP  = false;
-const unsigned long ECO_IDLE_TIMEOUT_MS     = 60000;  // 60s khong co kien -> tu dong vao ECO
-const unsigned long ECO_HEARTBEAT_MS        = 10000;  // 10s (< 15s Watchdog Node-RED de khong bao OFFLINE gia!)
-const unsigned long ECO_POLL_DELAY_MS       = 200;    // Chu ky quet can trong che do ECO (ms)
-const uint64_t      LIGHT_SLEEP_SLICE_US    = 200000; // 200ms RTC timer light sleep (us)
-const uint32_t      CPU_FREQ_NORMAL_MHZ     = 240;
-const uint32_t      CPU_FREQ_ECO_MHZ        = 80;     // 80MHz la muc thap nhat van giu APB 80MHz & Wi-Fi on dinh
-
-const int DEBOUNCE_SAMPLES   = 3;
-const int IR_SAMPLE_DELAY_MS = 2;  // 3 * 2ms = 6ms, khong lam tre MQTT loop
+#include "config.h"
 
 // ---------------- DOI TUONG PHAN CUNG & MANG ----------------
 HX711 scale;
 Servo diverter;
 WiFiClient espClient;
 PubSubClient mqttClient(espClient);
+
+// ---------------- NGUONG PHAN LOAI DONG (CAP NHAT QUA MQTT) ----------------
+float weightThresholdG = DEFAULT_WEIGHT_THRESHOLD_G;
+float maxWeightG       = DEFAULT_MAX_WEIGHT_G;
 
 // ---------------- BIEN TRANG THAI & THONG KE ----------------
 long countLight    = 0;
@@ -139,15 +72,34 @@ unsigned long lastActivityMs     = 0;
 
 String mqttClientId;
 
-// ---------------- KHAI BAO HAM ----------------
-void publishState(bool forceNow);
-void publishTelemetry(float weightG, const char* resultClass, int servoAngle);
-void publishAlert(const char* alertType, float weightG, const char* detail);
-void mqttCallback(char* topic, byte* payload, unsigned int length);
-void handleNetwork();
+// ---------------- KHAI BAO NGUYEN MAU HAM (C++ FORWARD DECLARATIONS) ----------------
+const char* stateToString(SystemState s);
+void changeState(SystemState nextState);
+
+void conveyorRun();
+void conveyorStop();
+void setServoAngle(int angle);
+void setBuzzer(bool on);
+
 void enterEcoMode(const char* reason);
 void exitEcoMode(const char* reason);
 void ecoSleepSlice();
+
+bool irDetected(int pin);
+float readWeightRawAveraged(int samples);
+float readWeightAveraged(int samples);
+
+void alertOverload(float weightG);
+void alertJam(const char* where, const char* alertCode);
+void alertMisroute(float weightG);
+void setRoute(PackageClass c);
+void printReport();
+
+void publishTelemetry(float weightG, const char* resultClass, int servoAngle);
+void publishState(bool forceNow);
+void publishAlert(const char* alertType, float weightG, const char* detail);
+void mqttCallback(char* topic, byte* payload, unsigned int length);
+void handleNetwork();
 
 // ---------------- TEN TRANG THAI ----------------
 const char* stateToString(SystemState s) {
@@ -630,8 +582,8 @@ void setup() {
   }
 
   mqttClient.setServer(MQTT_BROKER, MQTT_PORT);
-  mqttClient.setBufferSize(512);
-  mqttClient.setKeepAlive(30);
+  mqttClient.setBufferSize(MQTT_BUFFER_SIZE);
+  mqttClient.setKeepAlive(MQTT_KEEPALIVE_S);
   mqttClient.setCallback(mqttCallback);
 
   lastActivityMs = millis();

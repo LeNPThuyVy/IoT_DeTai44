@@ -1,5 +1,40 @@
-.pio
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+
+# AI/ML Checkpoints & Large Artifacts
+*.pt
+*.bin
+*.safetensors
+*.onnx
+*.ckpt
+wandb/
+mlruns/
+
+# Workspace Scratch & Architecture Notes
+task/
+Architecture_system.md
+
+# PlatformIO, Local History & VS Code Generated Files
+.pio/
+.history/
 .vscode/.browse.c_cpp.db*
 .vscode/c_cpp_properties.json
 .vscode/launch.json
 .vscode/ipch
+
+# Runtime Logs, CSV Outputs & Python Cache
+*.log
+middleware/*.csv
+__pycache__/
+*.pyc
+
+# OS / Editor Temporary Files
+.DS_Store
+Thumbs.db
+~$*.docx
+~$*.xlsx
+
+# Private Study Guide (keep markdown reports, slides & demo images tracked)
+docs/Mo_Ta_Du_An_De_Tai_44_Danh_Cho_Nguoi_Moi.docx

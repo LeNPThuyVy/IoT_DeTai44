@@ -1,0 +1,3 @@
+# Tuy chon cai paho-mqtt cho scripts/test_mqtt.py
+# Luu y: test_mqtt.py van chay doc lap 100% bang Python 3.12 stdlib (khong can cai them goi)
+paho-mqtt>=2.0.0
