@@ -1,0 +1,1360 @@
+[
+    {
+        "id": "tab_iot44_pkgsort",
+        "type": "tab",
+        "label": "DeTai44 - Phan Loai Buu Kien (IoT 4 Tang)",
+        "disabled": false,
+        "info": "De tai 44 - He thong phan loai buu kien theo khoi luong.\nTang 3 (Middleware: 3 Automation Rules + CSV Logger) & Tang 4 (Node-RED Dashboard + Telegram Bot Alert)."
+    },
+    {
+        "id": "cfg_mqtt_hivemq",
+        "type": "mqtt-broker",
+        "name": "HiveMQ Public Broker (DeTai44)",
+        "broker": "broker.hivemq.com",
+        "port": "1883",
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": "4",
+        "keepalive": "60",
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthPayload": "",
+        "closeTopic": "",
+        "closeQos": "0",
+        "closePayload": "",
+        "willTopic": "",
+        "willQos": "0",
+        "willPayload": ""
+    },
+    {
+        "id": "cfg_ui_base",
+        "type": "ui_base",
+        "theme": {
+            "name": "theme-dark",
+            "lightTheme": {
+                "default": "#0094CE",
+                "baseColor": "#0094CE",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
+                "edited": false
+            },
+            "darkTheme": {
+                "default": "#097479",
+                "baseColor": "#097479",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
+                "edited": false
+            },
+            "customTheme": {
+                "name": "Untitled Theme 1",
+                "default": "#4B7930",
+                "baseColor": "#4B7930",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif"
+            },
+            "themeState": {
+                "base-color": {
+                    "default": "#097479",
+                    "value": "#097479",
+                    "edited": false
+                },
+                "page-titlebar-backgroundColor": {
+                    "value": "#097479",
+                    "edited": false
+                },
+                "page-backgroundColor": {
+                    "value": "#111111",
+                    "edited": false
+                },
+                "page-sidebar-backgroundColor": {
+                    "value": "#333333",
+                    "edited": false
+                },
+                "group-textColor": {
+                    "value": "#0eb8c0",
+                    "edited": false
+                },
+                "group-borderColor": {
+                    "value": "#555555",
+                    "edited": false
+                },
+                "group-backgroundColor": {
+                    "value": "#333333",
+                    "edited": false
+                },
+                "widget-textColor": {
+                    "value": "#eeeeee",
+                    "edited": false
+                },
+                "widget-backgroundColor": {
+                    "value": "#097479",
+                    "edited": false
+                },
+                "widget-borderColor": {
+                    "value": "#333333",
+                    "edited": false
+                },
+                "base-font": {
+                    "value": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif"
+                }
+            },
+            "angularTheme": {
+                "primary": "indigo",
+                "accents": "blue",
+                "warn": "red",
+                "background": "grey",
+                "palette": "dark"
+            }
+        },
+        "site": {
+            "name": "IoT Đề Tài 44 - Phân Loại Bưu Kiện",
+            "hideToolbar": "false",
+            "allowSwipe": "false",
+            "lockMenu": "false",
+            "allowTempTheme": "true",
+            "dateFormat": "DD/MM/YYYY",
+            "sizes": {
+                "sx": 48,
+                "sy": 48,
+                "gx": 6,
+                "gy": 6,
+                "cx": 6,
+                "cy": 6,
+                "px": 0,
+                "py": 0
+            }
+        }
+    },
+    {
+        "id": "cfg_ui_tab",
+        "type": "ui_tab",
+        "name": "Phân Loại Bưu Kiện (ĐT44)",
+        "icon": "dashboard",
+        "order": 1,
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "cfg_grp_monitor",
+        "type": "ui_group",
+        "name": "1. Giám Sát Trạm Cân & Thiết Bị",
+        "tab": "cfg_ui_tab",
+        "order": 1,
+        "disp": true,
+        "width": "6",
+        "collapse": false
+    },
+    {
+        "id": "cfg_grp_stats",
+        "type": "ui_group",
+        "name": "2. Thống Kê Sản Lượng Theo Tuyến",
+        "tab": "cfg_ui_tab",
+        "order": 2,
+        "disp": true,
+        "width": "6",
+        "collapse": false
+    },
+    {
+        "id": "cfg_grp_control",
+        "type": "ui_group",
+        "name": "3. Điều Khiển Từ Xa (Downlink)",
+        "tab": "cfg_ui_tab",
+        "order": 3,
+        "disp": true,
+        "width": "6",
+        "collapse": false
+    },
+    {
+        "id": "cfg_grp_alerts",
+        "type": "ui_group",
+        "name": "4. Nhật Ký Cảnh Báo & Automation Rules",
+        "tab": "cfg_ui_tab",
+        "order": 4,
+        "disp": true,
+        "width": "6",
+        "collapse": false
+    },
+    {
+        "id": "cmt_uplink",
+        "type": "comment",
+        "z": "tab_iot44_pkgsort",
+        "name": "=== TANG 2 -> TANG 3: UPLINK TELEMETRY, STATE & ALERTS ===",
+        "info": "",
+        "x": 270,
+        "y": 40,
+        "wires": []
+    },
+    {
+        "id": "in_mqtt_telemetry",
+        "type": "mqtt in",
+        "z": "tab_iot44_pkgsort",
+        "name": "MQTT In: Telemetry",
+        "topic": "iot44/pkgsort/telemetry",
+        "qos": "1",
+        "datatype": "json",
+        "broker": "cfg_mqtt_hivemq",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 130,
+        "y": 140,
+        "wires": [
+            [
+                "fn_telemetry_to_ui",
+                "fn_rule2_bin_capacity",
+                "fn_csv_logger",
+                "dbg_uplink_telemetry"
+            ]
+        ]
+    },
+    {
+        "id": "in_mqtt_state",
+        "type": "mqtt in",
+        "z": "tab_iot44_pkgsort",
+        "name": "MQTT In: State/Heartbeat",
+        "topic": "iot44/pkgsort/state",
+        "qos": "0",
+        "datatype": "json",
+        "broker": "cfg_mqtt_hivemq",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 150,
+        "y": 320,
+        "wires": [
+            [
+                "fn_state_to_ui",
+                "fn_watchdog_filter"
+            ]
+        ]
+    },
+    {
+        "id": "in_mqtt_alert",
+        "type": "mqtt in",
+        "z": "tab_iot44_pkgsort",
+        "name": "MQTT In: Alert",
+        "topic": "iot44/pkgsort/alert",
+        "qos": "1",
+        "datatype": "json",
+        "broker": "cfg_mqtt_hivemq",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 120,
+        "y": 500,
+        "wires": [
+            [
+                "fn_rule1_safety_interlock",
+                "dbg_uplink_alert"
+            ]
+        ]
+    },
+    {
+        "id": "fn_telemetry_to_ui",
+        "type": "function",
+        "z": "tab_iot44_pkgsort",
+        "name": "Parse Telemetry -> Dashboard",
+        "func": "const d = (typeof msg.payload === 'string') ? JSON.parse(msg.payload) : msg.payload;\nif (!d) return null;\n\nconst weight = Number(d.weight_g || 0);\nconst cls = String(d.class || 'UNKNOWN');\nconst cLight = Number(d.count_light || 0);\nconst cHeavy = Number(d.count_heavy || 0);\nconst cOver = Number(d.count_overload || 0);\nconst cMis = Number(d.count_misroute || 0);\n\nconst nowStr = new Date().toLocaleTimeString('vi-VN');\nconst lastSummary = `[${nowStr}] ${weight.toFixed(1)} g -> ${cls}`;\n\nconst chartMsg = (cls === 'RESET') ? null : {\n    topic: cls,\n    payload: weight\n};\n\nreturn [\n    { payload: weight },\n    { payload: cLight },\n    { payload: cHeavy },\n    { payload: cOver },\n    { payload: cMis },\n    chartMsg,\n    { payload: lastSummary }\n];",
+        "outputs": 7,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 430,
+        "y": 140,
+        "wires": [
+            [
+                "ui_gauge_weight"
+            ],
+            [
+                "ui_txt_light"
+            ],
+            [
+                "ui_txt_heavy"
+            ],
+            [
+                "ui_txt_overload"
+            ],
+            [
+                "ui_txt_misroute"
+            ],
+            [
+                "ui_chart_weight"
+            ],
+            [
+                "ui_txt_last_pkg"
+            ]
+        ]
+    },
+    {
+        "id": "fn_rule2_bin_capacity",
+        "type": "function",
+        "z": "tab_iot44_pkgsort",
+        "name": "RULE 2: Bin Capacity & Balance Monitor",
+        "func": "// AUTOMATION RULE 2 (Tuan 5 & Tuan 7):\n// 1. Khi kien phan loai thanh cong (LIGHT/HEAVY) -> reset bo dem loi lien tiep.\n// 2. Giam sat suc chua mang hung (mac dinh 10 kien/mang de de demo).\n//    - Dat 80%: canh bao sap day mang.\n//    - Dat 100%: TU DONG GUI LENH STOP XUONG ESP32 + bao Telegram/Dashboard.\nconst d = (typeof msg.payload === 'string') ? JSON.parse(msg.payload) : msg.payload;\nif (!d) return null;\n\nconst BIN_CAPACITY = flow.get('bin_capacity') || 10;\nconst WARN_AT = Math.ceil(BIN_CAPACITY * 0.8);\nconst cls = String(d.class || '');\n\nif (cls === 'LIGHT' || cls === 'HEAVY' || cls === 'RESET') {\n    flow.set('consecutive_errors', 0);\n}\n\nconst cLight = Number(d.count_light || 0);\nconst cHeavy = Number(d.count_heavy || 0);\n\nlet autoCmd = null;\nlet alertMsg = null;\n\nif (cls === 'LIGHT' && cLight >= BIN_CAPACITY) {\n    autoCmd = { payload: { cmd: 'STOP' } };\n    alertMsg = {\n        payload: {\n            type: 'BIN_FULL_LIGHT',\n            weight_g: d.weight_g || 0,\n            message: `[AUTO-RULE 2] Mang NHE da day (${cLight}/${BIN_CAPACITY} kien). Da tu dong DUNG bang tai de thu gom!`\n        }\n    };\n} else if (cls === 'HEAVY' && cHeavy >= BIN_CAPACITY) {\n    autoCmd = { payload: { cmd: 'STOP' } };\n    alertMsg = {\n        payload: {\n            type: 'BIN_FULL_HEAVY',\n            weight_g: d.weight_g || 0,\n            message: `[AUTO-RULE 2] Mang NANG da day (${cHeavy}/${BIN_CAPACITY} kien). Da tu dong DUNG bang tai de thu gom!`\n        }\n    };\n} else if (cls === 'LIGHT' && cLight === WARN_AT) {\n    alertMsg = {\n        payload: {\n            type: 'BIN_NEAR_FULL',\n            weight_g: d.weight_g || 0,\n            message: `[AUTO-RULE 2] Canh bao mang NHE sap day (${cLight}/${BIN_CAPACITY} kien - 80%).`\n        }\n    };\n} else if (cls === 'HEAVY' && cHeavy === WARN_AT) {\n    alertMsg = {\n        payload: {\n            type: 'BIN_NEAR_FULL',\n            weight_g: d.weight_g || 0,\n            message: `[AUTO-RULE 2] Canh bao mang NANG sap day (${cHeavy}/${BIN_CAPACITY} kien - 80%).`\n        }\n    };\n}\n\nreturn [autoCmd, alertMsg];",
+        "outputs": 2,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 460,
+        "y": 240,
+        "wires": [
+            [
+                "out_mqtt_cmd",
+                "dbg_downlink_cmd"
+            ],
+            [
+                "fn_alert_dispatcher"
+            ]
+        ]
+    },
+    {
+        "id": "fn_csv_logger",
+        "type": "function",
+        "z": "tab_iot44_pkgsort",
+        "name": "Format CSV Log Row",
+        "func": "const d = (typeof msg.payload === 'string') ? JSON.parse(msg.payload) : msg.payload;\nif (!d || d.class === 'RESET') return null;\n\nconst ts = new Date().toISOString();\nconst row = [\n    ts,\n    d.weight_g ?? 0,\n    d.class ?? 'UNKNOWN',\n    d.servo_angle ?? 90,\n    d.count_light ?? 0,\n    d.count_heavy ?? 0,\n    d.count_overload ?? 0,\n    d.count_misroute ?? 0,\n    d.threshold_g ?? 500\n].join(',');\n\nreturn { payload: row };",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 400,
+        "y": 60,
+        "wires": [
+            [
+                "file_csv_log"
+            ]
+        ]
+    },
+    {
+        "id": "file_csv_log",
+        "type": "file",
+        "z": "tab_iot44_pkgsort",
+        "name": "Append CSV (package_sorting_log.csv)",
+        "filename": "package_sorting_log.csv",
+        "filenameType": "str",
+        "appendNewline": true,
+        "createDir": true,
+        "overwriteFile": "false",
+        "encoding": "utf8",
+        "x": 710,
+        "y": 60,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "fn_state_to_ui",
+        "type": "function",
+        "z": "tab_iot44_pkgsort",
+        "name": "Parse State -> Dashboard",
+        "func": "const d = (typeof msg.payload === 'string') ? JSON.parse(msg.payload) : msg.payload;\nif (!d) return null;\n\nconst online = (d.online !== false && d.state !== 'OFFLINE');\nconst onlineStr = online ? `ONLINE (RSSI: ${d.rssi ?? 'N/A'} dBm)` : 'OFFLINE';\nconst stateStr = String(d.state || 'UNKNOWN');\nconst convStr = d.paused\n    ? 'STOPPED (PAUSED BY REMOTE/RULE)'\n    : (d.conveyor === 'STANDBY_ECO' ? 'STANDBY (ECO MODE)' : String(d.conveyor || 'STOPPED'));\nconst servoStr = `${d.servo_angle ?? 90}°`;\nconst thStr = `Nhẹ/Nặng: ${d.threshold_g ?? 500} g | Quá tải: ${d.max_weight_g ?? 5000} g`;\nconst wNow = (typeof d.current_weight_g === 'number') ? { payload: d.current_weight_g } : null;\n\nconst pMode = String(d.power_mode || 'NORMAL');\nconst cpuMhz = d.cpu_mhz ?? (pMode === 'ECO' ? 80 : 240);\nconst powerStr = (pMode === 'ECO')\n    ? `🌙 ECO (${cpuMhz} MHz | Modem Sleep)`\n    : `☀️ NORMAL (${cpuMhz} MHz)`;\n\nreturn [\n    { payload: onlineStr },\n    { payload: stateStr },\n    { payload: convStr },\n    { payload: servoStr },\n    { payload: thStr },\n    wNow,\n    { payload: powerStr }\n];",
+        "outputs": 7,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 420,
+        "y": 320,
+        "wires": [
+            [
+                "ui_txt_online"
+            ],
+            [
+                "ui_txt_state"
+            ],
+            [
+                "ui_txt_conveyor"
+            ],
+            [
+                "ui_txt_servo"
+            ],
+            [
+                "ui_txt_threshold"
+            ],
+            [
+                "ui_gauge_weight"
+            ],
+            [
+                "ui_txt_power_mode"
+            ]
+        ]
+    },
+    {
+        "id": "fn_watchdog_filter",
+        "type": "function",
+        "z": "tab_iot44_pkgsort",
+        "name": "RULE 3: Watchdog Filter",
+        "func": "// Chi reset timer Watchdog khi nhan duoc heartbeat online=true\nconst d = (typeof msg.payload === 'string') ? JSON.parse(msg.payload) : msg.payload;\nif (!d) return null;\nif (d.online === false || d.state === 'OFFLINE') {\n    return [null, {\n        payload: {\n            type: 'DEVICE_OFFLINE',\n            weight_g: 0,\n            message: '[AUTO-RULE 3] Thiet bi ESP32 vua ngat ket noi dot ngot (LWT OFFLINE)!'\n        }\n    }];\n}\nreturn [{ payload: 'HEARTBEAT_OK' }, null];",
+        "outputs": 2,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 410,
+        "y": 420,
+        "wires": [
+            [
+                "trigger_watchdog"
+            ],
+            [
+                "fn_alert_dispatcher"
+            ]
+        ]
+    },
+    {
+        "id": "trigger_watchdog",
+        "type": "trigger",
+        "z": "tab_iot44_pkgsort",
+        "name": "Timeout 15s -> OFFLINE",
+        "op1": "",
+        "op2": "OFFLINE",
+        "op1type": "nul",
+        "op2type": "str",
+        "duration": "15",
+        "extend": true,
+        "overrideDelay": false,
+        "units": "s",
+        "reset": "",
+        "bytopic": "all",
+        "topic": "topic",
+        "outputs": 1,
+        "x": 670,
+        "y": 400,
+        "wires": [
+            [
+                "fn_watchdog_alert"
+            ]
+        ]
+    },
+    {
+        "id": "fn_watchdog_alert",
+        "type": "function",
+        "z": "tab_iot44_pkgsort",
+        "name": "Build Offline Alert",
+        "func": "return [\n    { payload: 'OFFLINE (Timeout >15s)' },\n    {\n        payload: {\n            type: 'DEVICE_OFFLINE',\n            weight_g: 0,\n            message: '[AUTO-RULE 3] Mat tin hieu Heartbeat tu ESP32 qua 15 giay! Kiem tra Wi-Fi/Wokwi.'\n        }\n    }\n];",
+        "outputs": 2,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 910,
+        "y": 400,
+        "wires": [
+            [
+                "ui_txt_online"
+            ],
+            [
+                "fn_alert_dispatcher"
+            ]
+        ]
+    },
+    {
+        "id": "fn_rule1_safety_interlock",
+        "type": "function",
+        "z": "tab_iot44_pkgsort",
+        "name": "RULE 1: Safety Auto-Stop Interlock",
+        "func": "// AUTOMATION RULE 1 (Tuan 5 & Tuan 7):\n// - Neu xay ra ket bang tai (JAM_ENTRY / JAM_EXIT): lap tuc khoa bang tai an toan.\n// - Neu xay ra >= 2 su co lien tiep (OVERLOAD / MISROUTE): tu dong gui lenh STOP xuong ESP32.\nconst d = (typeof msg.payload === 'string') ? JSON.parse(msg.payload) : msg.payload;\nif (!d) return null;\n\nconst type = String(d.type || 'UNKNOWN_ALERT');\nconst weight = Number(d.weight_g || 0);\nlet detail = String(d.message || 'Phat hien su co he thong');\n\nlet errCount = (flow.get('consecutive_errors') || 0) + 1;\nflow.set('consecutive_errors', errCount);\n\nlet autoStopCmd = null;\nif (type === 'JAM_ENTRY' || type === 'JAM_EXIT' || errCount >= 2) {\n    autoStopCmd = { payload: { cmd: 'STOP' } };\n    detail += ` | [AUTO-RULE 1] Da tu dong gui lenh STOP khoa bang tai (Loi lien tiep: ${errCount})!`;\n}\n\nconst outAlert = {\n    payload: {\n        type: type,\n        weight_g: weight,\n        message: detail,\n        consecutive_errors: errCount\n    }\n};\n\nreturn [autoStopCmd, outAlert];",
+        "outputs": 2,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 450,
+        "y": 500,
+        "wires": [
+            [
+                "out_mqtt_cmd",
+                "dbg_downlink_cmd"
+            ],
+            [
+                "fn_alert_dispatcher"
+            ]
+        ]
+    },
+    {
+        "id": "fn_alert_dispatcher",
+        "type": "function",
+        "z": "tab_iot44_pkgsort",
+        "name": "Alert Log + Dashboard Toast + Telegram",
+        "func": "const d = msg.payload || {};\nconst nowStr = new Date().toLocaleTimeString('vi-VN');\nconst line = `[${nowStr}] [${d.type || 'ALERT'}] ${d.message || ''}`;\n\n// Luu 8 canh bao gan nhat hien thi tren Dashboard\nlet history = flow.get('alert_history') || [];\nhistory.unshift(line);\nif (history.length > 8) history = history.slice(0, 8);\nflow.set('alert_history', history);\n\nconst htmlLog = history.map(x => `<div style=\"padding:4px 0;border-bottom:1px solid #444;\">${x}</div>`).join('');\n\n// Output 1: Dashboard Alert List | Output 2: Toast Popup | Output 3: Telegram Builder\nreturn [\n    { payload: htmlLog },\n    { topic: `⚠️ CẢNH BÁO: ${d.type || 'SYSTEM'}`, payload: d.message || line },\n    { payload: `🚨 [ĐỀ TÀI 44 - PHÂN LOẠI BƯU KIỆN]\\n• Loại: ${d.type || 'ALERT'}\\n• Khối lượng: ${d.weight_g ?? 0} g\\n• Chi tiết: ${d.message || ''}\\n• Thời gian: ${nowStr}` }\n];",
+        "outputs": 3,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 820,
+        "y": 500,
+        "wires": [
+            [
+                "ui_tpl_alert_log"
+            ],
+            [
+                "ui_toast_alert"
+            ],
+            [
+                "fn_telegram_http"
+            ]
+        ]
+    },
+    {
+        "id": "fn_telegram_http",
+        "type": "function",
+        "z": "tab_iot44_pkgsort",
+        "name": "Telegram Bot Config (HTTP API)",
+        "func": "// === HUONG DAN CAU HINH TELEGRAM BOT (TUY CHON) ===\n// 1. Mo Telegram tim @BotFather -> /newbot -> lay BOT_TOKEN\n// 2. Nhan tin cho bot cua ban, sau do truy cap https://api.telegram.org/bot<TOKEN>/getUpdates de lay CHAT_ID\n// 3. Thay 2 gia tri ben duoi roi bam Deploy:\nconst BOT_TOKEN = 'YOUR_TELEGRAM_BOT_TOKEN';\nconst CHAT_ID   = 'YOUR_TELEGRAM_CHAT_ID';\n\nif (!BOT_TOKEN || BOT_TOKEN === 'YOUR_TELEGRAM_BOT_TOKEN' || !CHAT_ID || CHAT_ID === 'YOUR_TELEGRAM_CHAT_ID') {\n    node.status({ fill: 'yellow', shape: 'ring', text: 'Chua dien Token (da ghi log)' });\n    return null;\n}\n\nnode.status({ fill: 'green', shape: 'dot', text: 'Dang gui Telegram...' });\nreturn {\n    url: `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`,\n    method: 'POST',\n    headers: { 'Content-Type': 'application/json' },\n    payload: {\n        chat_id: CHAT_ID,\n        text: msg.payload\n    }\n};",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1150,
+        "y": 540,
+        "wires": [
+            [
+                "http_telegram_send"
+            ]
+        ]
+    },
+    {
+        "id": "http_telegram_send",
+        "type": "http request",
+        "z": "tab_iot44_pkgsort",
+        "name": "Send Telegram Message",
+        "method": "use",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 1410,
+        "y": 540,
+        "wires": [
+            [
+                "dbg_telegram_resp"
+            ]
+        ]
+    },
+    {
+        "id": "cmt_downlink",
+        "type": "comment",
+        "z": "tab_iot44_pkgsort",
+        "name": "=== TANG 4 -> TANG 3 -> TANG 2: REMOTE CONTROL & SHIFT SCHEDULER (DOWNLINK) ===",
+        "info": "",
+        "x": 360,
+        "y": 620,
+        "wires": []
+    },
+    {
+        "id": "ui_btn_stop",
+        "type": "ui_button",
+        "z": "tab_iot44_pkgsort",
+        "name": "STOP Conveyor",
+        "group": "cfg_grp_control",
+        "order": 1,
+        "width": "3",
+        "height": "1",
+        "passthru": false,
+        "label": "🛑 DỪNG BĂNG TẢI (STOP)",
+        "tooltip": "Gui lenh STOP xuong ESP32 qua MQTT",
+        "color": "#ffffff",
+        "bgcolor": "#c0392b",
+        "className": "",
+        "icon": "",
+        "payload": "{\"cmd\":\"STOP\"}",
+        "payloadType": "json",
+        "topic": "cmd",
+        "topicType": "str",
+        "x": 140,
+        "y": 680,
+        "wires": [
+            [
+                "out_mqtt_cmd",
+                "dbg_downlink_cmd"
+            ]
+        ]
+    },
+    {
+        "id": "ui_btn_start",
+        "type": "ui_button",
+        "z": "tab_iot44_pkgsort",
+        "name": "START Conveyor",
+        "group": "cfg_grp_control",
+        "order": 2,
+        "width": "3",
+        "height": "1",
+        "passthru": false,
+        "label": "▶️ CHẠY BĂNG TẢI (START)",
+        "tooltip": "Gui lenh START va reset bo dem loi an toan",
+        "color": "#ffffff",
+        "bgcolor": "#27ae60",
+        "className": "",
+        "icon": "",
+        "payload": "{\"cmd\":\"START\"}",
+        "payloadType": "json",
+        "topic": "cmd",
+        "topicType": "str",
+        "x": 140,
+        "y": 730,
+        "wires": [
+            [
+                "fn_reset_err_on_start"
+            ]
+        ]
+    },
+    {
+        "id": "fn_reset_err_on_start",
+        "type": "function",
+        "z": "tab_iot44_pkgsort",
+        "name": "Reset Error Counter -> START",
+        "func": "flow.set('consecutive_errors', 0);\nreturn msg;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 420,
+        "y": 730,
+        "wires": [
+            [
+                "out_mqtt_cmd",
+                "dbg_downlink_cmd"
+            ]
+        ]
+    },
+    {
+        "id": "ui_btn_tare",
+        "type": "ui_button",
+        "z": "tab_iot44_pkgsort",
+        "name": "TARE Scale",
+        "group": "cfg_grp_control",
+        "order": 3,
+        "width": "3",
+        "height": "1",
+        "passthru": false,
+        "label": "⚖️ TARE CÂN (0g)",
+        "tooltip": "Tru bi dua Loadcell ve 0g (khi o IDLE)",
+        "color": "#ffffff",
+        "bgcolor": "#2980b9",
+        "className": "",
+        "icon": "",
+        "payload": "{\"cmd\":\"TARE\"}",
+        "payloadType": "json",
+        "topic": "cmd",
+        "topicType": "str",
+        "x": 130,
+        "y": 780,
+        "wires": [
+            [
+                "out_mqtt_cmd",
+                "dbg_downlink_cmd"
+            ]
+        ]
+    },
+    {
+        "id": "ui_btn_reset",
+        "type": "ui_button",
+        "z": "tab_iot44_pkgsort",
+        "name": "RESET Counts",
+        "group": "cfg_grp_control",
+        "order": 4,
+        "width": "3",
+        "height": "1",
+        "passthru": false,
+        "label": "🔄 RESET SẢN LƯỢNG",
+        "tooltip": "Dua toan bo bo dem Nhe/Nang/Qua tai/Sai tuyen ve 0",
+        "color": "#ffffff",
+        "bgcolor": "#8e44ad",
+        "className": "",
+        "icon": "",
+        "payload": "{\"cmd\":\"RESET_COUNTS\"}",
+        "payloadType": "json",
+        "topic": "cmd",
+        "topicType": "str",
+        "x": 140,
+        "y": 830,
+        "wires": [
+            [
+                "out_mqtt_cmd",
+                "dbg_downlink_cmd"
+            ]
+        ]
+    },
+    {
+        "id": "ui_btn_clear_alert",
+        "type": "ui_button",
+        "z": "tab_iot44_pkgsort",
+        "name": "Clear Buzzer",
+        "group": "cfg_grp_control",
+        "order": 5,
+        "width": "3",
+        "height": "1",
+        "passthru": false,
+        "label": "🔕 TẮT CÒI BÁO ĐỘNG",
+        "tooltip": "Gui lenh tat buzzer tu xa",
+        "color": "#ffffff",
+        "bgcolor": "#d35400",
+        "className": "",
+        "icon": "",
+        "payload": "{\"cmd\":\"CLEAR_ALERT\"}",
+        "payloadType": "json",
+        "topic": "cmd",
+        "topicType": "str",
+        "x": 140,
+        "y": 880,
+        "wires": [
+            [
+                "out_mqtt_cmd",
+                "dbg_downlink_cmd"
+            ]
+        ]
+    },
+    {
+        "id": "ui_btn_test_servo",
+        "type": "ui_button",
+        "z": "tab_iot44_pkgsort",
+        "name": "Test Servo Angle",
+        "group": "cfg_grp_control",
+        "order": 6,
+        "width": "3",
+        "height": "1",
+        "passthru": false,
+        "label": "🔧 TEST SERVO",
+        "tooltip": "Xoay vong goc Servo 45 -> 135 -> 90 de test Downlink",
+        "color": "#ffffff",
+        "bgcolor": "#16a085",
+        "className": "",
+        "icon": "",
+        "payload": "toggle",
+        "payloadType": "str",
+        "topic": "cmd",
+        "topicType": "str",
+        "x": 140,
+        "y": 930,
+        "wires": [
+            [
+                "fn_cycle_servo"
+            ]
+        ]
+    },
+    {
+        "id": "fn_cycle_servo",
+        "type": "function",
+        "z": "tab_iot44_pkgsort",
+        "name": "Cycle Servo 45 -> 135 -> 90",
+        "func": "const angles = [45, 135, 90];\nlet idx = flow.get('servo_test_idx') || 0;\nconst angle = angles[idx % angles.length];\nflow.set('servo_test_idx', (idx + 1) % angles.length);\nreturn { payload: { cmd: 'TEST_SERVO', angle: angle } };",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 420,
+        "y": 930,
+        "wires": [
+            [
+                "out_mqtt_cmd",
+                "dbg_downlink_cmd"
+            ]
+        ]
+    },
+    {
+        "id": "ui_slider_threshold",
+        "type": "ui_slider",
+        "z": "tab_iot44_pkgsort",
+        "name": "Slider Threshold (g)",
+        "label": "Ngưỡng Nhẹ / Nặng (g)",
+        "tooltip": "Keo de doi nguong phan loai theo thoi gian thuc",
+        "group": "cfg_grp_control",
+        "order": 7,
+        "width": "6",
+        "height": "1",
+        "passthru": false,
+        "outs": "end",
+        "topic": "threshold",
+        "topicType": "str",
+        "min": "100",
+        "max": "3000",
+        "step": "50",
+        "className": "",
+        "x": 150,
+        "y": 990,
+        "wires": [
+            [
+                "fn_build_threshold_cmd"
+            ]
+        ]
+    },
+    {
+        "id": "fn_build_threshold_cmd",
+        "type": "function",
+        "z": "tab_iot44_pkgsort",
+        "name": "Build SET_THRESHOLD JSON",
+        "func": "const val = Number(msg.payload);\nif (isNaN(val) || val < 100 || val > 4500) return null;\nreturn { payload: { cmd: 'SET_THRESHOLD', threshold_g: val } };",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 420,
+        "y": 990,
+        "wires": [
+            [
+                "out_mqtt_cmd",
+                "dbg_downlink_cmd"
+            ]
+        ]
+    },
+    {
+        "id": "ui_dd_shift_mode",
+        "type": "ui_dropdown",
+        "z": "tab_iot44_pkgsort",
+        "name": "Chế Độ Ca Làm Việc",
+        "label": "Chế độ ca (Preset Rule 2)",
+        "tooltip": "Chon preset nguong theo ca lam viec",
+        "place": "Chọn cấu hình ca...",
+        "group": "cfg_grp_control",
+        "order": 8,
+        "width": "6",
+        "height": "1",
+        "passthru": false,
+        "multiple": false,
+        "options": [
+            {
+                "label": "Ca Tiêu Chuẩn (Nhẹ < 500g | Quá tải 5000g)",
+                "value": "standard",
+                "type": "str"
+            },
+            {
+                "label": "Ca Bưu Kiện Nhỏ (Nhẹ < 300g | Quá tải 3000g)",
+                "value": "small",
+                "type": "str"
+            },
+            {
+                "label": "Ca Hàng Nặng (Nhẹ < 1000g | Quá tải 5000g)",
+                "value": "heavy",
+                "type": "str"
+            }
+        ],
+        "payload": "",
+        "topic": "shift_mode",
+        "topicType": "str",
+        "className": "",
+        "x": 150,
+        "y": 1050,
+        "wires": [
+            [
+                "fn_shift_preset"
+            ]
+        ]
+    },
+    {
+        "id": "fn_shift_preset",
+        "type": "function",
+        "z": "tab_iot44_pkgsort",
+        "name": "Apply Shift Threshold Preset",
+        "func": "const presets = {\n    standard: { threshold_g: 500, max_weight_g: 5000, bin_cap: 10 },\n    small:    { threshold_g: 300, max_weight_g: 3000, bin_cap: 15 },\n    heavy:    { threshold_g: 1000, max_weight_g: 5000, bin_cap: 8 }\n};\nconst p = presets[msg.payload];\nif (!p) return null;\nflow.set('bin_capacity', p.bin_cap);\nreturn { payload: { cmd: 'SET_THRESHOLD', threshold_g: p.threshold_g, max_weight_g: p.max_weight_g } };",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 420,
+        "y": 1050,
+        "wires": [
+            [
+                "out_mqtt_cmd",
+                "dbg_downlink_cmd"
+            ]
+        ]
+    },
+    {
+        "id": "inj_daily_reset",
+        "type": "inject",
+        "z": "tab_iot44_pkgsort",
+        "name": "Scheduler: 07:00 Reset Ca Mới",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "00 07 * * *",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{\"cmd\":\"RESET_COUNTS\"}",
+        "payloadType": "json",
+        "x": 190,
+        "y": 1110,
+        "wires": [
+            [
+                "out_mqtt_cmd",
+                "dbg_downlink_cmd"
+            ]
+        ]
+    },
+    {
+        "id": "out_mqtt_cmd",
+        "type": "mqtt out",
+        "z": "tab_iot44_pkgsort",
+        "name": "MQTT Out: Command (Downlink)",
+        "topic": "iot44/pkgsort/cmd",
+        "qos": "1",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "cfg_mqtt_hivemq",
+        "x": 850,
+        "y": 830,
+        "wires": []
+    },
+    {
+        "id": "ui_gauge_weight",
+        "type": "ui_gauge",
+        "z": "tab_iot44_pkgsort",
+        "name": "Gauge Khoi Luong",
+        "group": "cfg_grp_monitor",
+        "order": 1,
+        "width": "6",
+        "height": "4",
+        "gtype": "gage",
+        "title": "Khối Lượng Trên Cân (HX711)",
+        "label": "gram",
+        "format": "{{value | number:1}}",
+        "min": 0,
+        "max": "5500",
+        "colors": [
+            "#2ecc71",
+            "#f39c12",
+            "#e74c3c"
+        ],
+        "seg1": "500",
+        "seg2": "5000",
+        "diff": false,
+        "className": "",
+        "x": 1030,
+        "y": 100,
+        "wires": []
+    },
+    {
+        "id": "ui_txt_online",
+        "type": "ui_text",
+        "z": "tab_iot44_pkgsort",
+        "group": "cfg_grp_monitor",
+        "order": 2,
+        "width": "6",
+        "height": "1",
+        "name": "Trang Thai Ket Noi",
+        "label": "Kết nối ESP32",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "x": 1170,
+        "y": 300,
+        "wires": []
+    },
+    {
+        "id": "ui_txt_state",
+        "type": "ui_text",
+        "z": "tab_iot44_pkgsort",
+        "group": "cfg_grp_monitor",
+        "order": 3,
+        "width": "6",
+        "height": "1",
+        "name": "State Machine",
+        "label": "Trạng thái (State)",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "x": 1160,
+        "y": 340,
+        "wires": []
+    },
+    {
+        "id": "ui_txt_conveyor",
+        "type": "ui_text",
+        "z": "tab_iot44_pkgsort",
+        "group": "cfg_grp_monitor",
+        "order": 4,
+        "width": "6",
+        "height": "1",
+        "name": "Bang Tai",
+        "label": "Băng tải",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "x": 1150,
+        "y": 380,
+        "wires": []
+    },
+    {
+        "id": "ui_txt_servo",
+        "type": "ui_text",
+        "z": "tab_iot44_pkgsort",
+        "group": "cfg_grp_monitor",
+        "order": 5,
+        "width": "3",
+        "height": "1",
+        "name": "Goc Servo",
+        "label": "Góc Servo",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "x": 1150,
+        "y": 420,
+        "wires": []
+    },
+    {
+        "id": "ui_txt_threshold",
+        "type": "ui_text",
+        "z": "tab_iot44_pkgsort",
+        "group": "cfg_grp_monitor",
+        "order": 6,
+        "width": "6",
+        "height": "1",
+        "name": "Nguong Hien Tai",
+        "label": "Ngưỡng hiện tại",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "x": 1170,
+        "y": 460,
+        "wires": []
+    },
+    {
+        "id": "ui_txt_light",
+        "type": "ui_text",
+        "z": "tab_iot44_pkgsort",
+        "group": "cfg_grp_stats",
+        "order": 1,
+        "width": "3",
+        "height": "1",
+        "name": "So Kien Nhe",
+        "label": "🟢 Kiện NHẸ",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "x": 1010,
+        "y": 140,
+        "wires": []
+    },
+    {
+        "id": "ui_txt_heavy",
+        "type": "ui_text",
+        "z": "tab_iot44_pkgsort",
+        "group": "cfg_grp_stats",
+        "order": 2,
+        "width": "3",
+        "height": "1",
+        "name": "So Kien Nang",
+        "label": "🔴 Kiện NẶNG",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "x": 1010,
+        "y": 180,
+        "wires": []
+    },
+    {
+        "id": "ui_txt_overload",
+        "type": "ui_text",
+        "z": "tab_iot44_pkgsort",
+        "group": "cfg_grp_stats",
+        "order": 3,
+        "width": "3",
+        "height": "1",
+        "name": "So Kien Qua Tai",
+        "label": "⚠️ QUÁ TẢI",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "x": 1020,
+        "y": 220,
+        "wires": []
+    },
+    {
+        "id": "ui_txt_misroute",
+        "type": "ui_text",
+        "z": "tab_iot44_pkgsort",
+        "group": "cfg_grp_stats",
+        "order": 4,
+        "width": "3",
+        "height": "1",
+        "name": "So Kien Sai Tuyen",
+        "label": "❌ SAI TUYẾN",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "x": 1020,
+        "y": 260,
+        "wires": []
+    },
+    {
+        "id": "ui_txt_last_pkg",
+        "type": "ui_text",
+        "z": "tab_iot44_pkgsort",
+        "group": "cfg_grp_stats",
+        "order": 5,
+        "width": "6",
+        "height": "1",
+        "name": "Kien Gan Nhat",
+        "label": "Kiện gần nhất",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "x": 760,
+        "y": 220,
+        "wires": []
+    },
+    {
+        "id": "ui_chart_weight",
+        "type": "ui_chart",
+        "z": "tab_iot44_pkgsort",
+        "name": "Bieu Do Khoi Luong Kien",
+        "group": "cfg_grp_stats",
+        "order": 6,
+        "width": "6",
+        "height": "4",
+        "label": "Biểu Đồ Khối Lượng Theo Thời Gian (g)",
+        "chartType": "line",
+        "legend": "true",
+        "xformat": "HH:mm:ss",
+        "interpolate": "linear",
+        "nodata": "Chưa có kiện hàng nào được phân loại",
+        "dot": true,
+        "ymin": "0",
+        "ymax": "5500",
+        "removeOlder": "1",
+        "removeOlderPoints": "30",
+        "removeOlderUnit": "3600",
+        "cutout": 0,
+        "useOneColor": false,
+        "useUTC": false,
+        "colors": [
+            "#2ecc71",
+            "#e74c3c",
+            "#f39c12",
+            "#9b59b6",
+            "#3498db",
+            "#1abc9c",
+            "#e67e22",
+            "#ecf0f1",
+            "#95a5a6"
+        ],
+        "outputs": 1,
+        "useDifferentColor": false,
+        "className": "",
+        "x": 790,
+        "y": 160,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "ui_tpl_alert_log",
+        "type": "ui_template",
+        "z": "tab_iot44_pkgsort",
+        "group": "cfg_grp_alerts",
+        "order": 1,
+        "width": "6",
+        "height": "5",
+        "format": "<div style=\"font-family:monospace;font-size:12px;line-height:1.4;\" ng-bind-html=\"msg.payload\"></div>",
+        "storeOutMessages": true,
+        "fwdInMessages": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 1140,
+        "y": 480,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "ui_toast_alert",
+        "type": "ui_toast",
+        "z": "tab_iot44_pkgsort",
+        "position": "top right",
+        "displayTime": "5",
+        "highlight": "#e74c3c",
+        "sendall": true,
+        "outputs": 0,
+        "ok": "OK",
+        "cancel": "",
+        "raw": false,
+        "className": "",
+        "name": "Popup Canh Bao",
+        "x": 1140,
+        "y": 510,
+        "wires": []
+    },
+    {
+        "id": "dbg_uplink_telemetry",
+        "type": "debug",
+        "z": "tab_iot44_pkgsort",
+        "name": "LOG Uplink Telemetry",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 400,
+        "y": 100,
+        "wires": []
+    },
+    {
+        "id": "dbg_uplink_alert",
+        "type": "debug",
+        "z": "tab_iot44_pkgsort",
+        "name": "LOG Uplink Alert",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 390,
+        "y": 560,
+        "wires": []
+    },
+    {
+        "id": "dbg_downlink_cmd",
+        "type": "debug",
+        "z": "tab_iot44_pkgsort",
+        "name": "LOG Downlink CMD",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 820,
+        "y": 900,
+        "wires": []
+    },
+    {
+        "id": "dbg_telegram_resp",
+        "type": "debug",
+        "z": "tab_iot44_pkgsort",
+        "name": "LOG Telegram Response",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1430,
+        "y": 600,
+        "wires": []
+    },
+    {
+        "id": "ui_txt_power_mode",
+        "type": "ui_text",
+        "z": "tab_iot44_pkgsort",
+        "group": "cfg_grp_monitor",
+        "order": 7,
+        "width": "6",
+        "height": "1",
+        "name": "Che Do Nang Luong",
+        "label": "Chế độ năng lượng",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "x": 1170,
+        "y": 500,
+        "wires": []
+    },
+    {
+        "id": "ui_btn_eco_on",
+        "type": "ui_button",
+        "z": "tab_iot44_pkgsort",
+        "name": "Enable ECO Mode",
+        "group": "cfg_grp_control",
+        "order": 9,
+        "width": "3",
+        "height": "1",
+        "passthru": false,
+        "label": "🌙 BẬT ECO",
+        "tooltip": "Kich hoat che do tiet kiem nang luong",
+        "color": "#ffffff",
+        "bgcolor": "#16a085",
+        "className": "",
+        "icon": "",
+        "payload": "{\"cmd\":\"ECO\",\"enable\":true}",
+        "payloadType": "json",
+        "topic": "cmd",
+        "topicType": "str",
+        "x": 140,
+        "y": 1110,
+        "wires": [
+            [
+                "out_mqtt_cmd",
+                "dbg_downlink_cmd"
+            ]
+        ]
+    },
+    {
+        "id": "ui_btn_eco_off",
+        "type": "ui_button",
+        "z": "tab_iot44_pkgsort",
+        "name": "Disable ECO Mode",
+        "group": "cfg_grp_control",
+        "order": 10,
+        "width": "3",
+        "height": "1",
+        "passthru": false,
+        "label": "☀️ TẮT ECO",
+        "tooltip": "Thoat che do ECO ve NORMAL 240MHz",
+        "color": "#ffffff",
+        "bgcolor": "#2980b9",
+        "className": "",
+        "icon": "",
+        "payload": "{\"cmd\":\"ECO\",\"enable\":false}",
+        "payloadType": "json",
+        "topic": "cmd",
+        "topicType": "str",
+        "x": 140,
+        "y": 1160,
+        "wires": [
+            [
+                "out_mqtt_cmd",
+                "dbg_downlink_cmd"
+            ]
+        ]
+    }
+]
