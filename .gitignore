@@ -38,3 +38,5 @@ Thumbs.db
 
 # Private Study Guide (keep markdown reports, slides & demo images tracked)
 docs/Mo_Ta_Du_An_De_Tai_44_Danh_Cho_Nguoi_Moi.docx
+docs/*
+package_sorting_log.csv

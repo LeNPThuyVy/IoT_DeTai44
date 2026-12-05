@@ -86,8 +86,8 @@ void exitEcoMode(const char* reason);
 void ecoSleepSlice();
 
 bool irDetected(int pin);
-float readWeightRawAveraged(int samples);
-float readWeightAveraged(int samples);
+float readWeightRawAveraged(int samples, bool waitReady = false);
+float readWeightAveraged(int samples, bool waitReady = false);
 
 void alertOverload(float weightG);
 void alertJam(const char* where, const char* alertCode);
@@ -203,15 +203,19 @@ bool irDetected(int pin) {
   return true;
 }
 
-float readWeightRawAveraged(int samples) {
-  if (!scale.is_ready()) {
+float readWeightRawAveraged(int samples, bool waitReady) {
+  if (waitReady) {
+    if (!scale.wait_ready_timeout(250)) {
+      return 0.0f;
+    }
+  } else if (!scale.is_ready()) {
     return 0.0f;
   }
   return scale.get_units(samples);
 }
 
-float readWeightAveraged(int samples) {
-  float w = readWeightRawAveraged(samples);
+float readWeightAveraged(int samples, bool waitReady) {
+  float w = readWeightRawAveraged(samples, waitReady);
   if (w < 0.0f) w = 0.0f;
   return w;
 }
@@ -659,7 +663,7 @@ void loop() {
 
     // 3. WEIGHING: Doc trung binh 10 mau & phan loai
     case WEIGHING: {
-      float weight = readWeightAveraged(10);
+      float weight = readWeightAveraged(10, true);
       lastMeasuredWeight = weight;
       Serial.print("Khoi luong do duoc: ");
       Serial.print(weight, 1);
@@ -730,7 +734,7 @@ void loop() {
     // 6. EXIT_SETTLE: Cho kien roi can (< 50g) & cac IR ve muc nghi
     case EXIT_SETTLE: {
       bool settledTime = (millis() - stateTimer >= EXIT_SETTLE_MS);
-      float wNow       = readWeightAveraged(3);
+      float wNow       = readWeightAveraged(3, true);
       bool scaleClear  = (wNow < REMOVED_WEIGHT_G);
       bool irClear     = !irDetected(IR_ENTRY_PIN) &&
                          !irDetected(IR_EXIT_LIGHT_PIN) &&
@@ -763,7 +767,7 @@ void loop() {
     // 7. OVERLOAD_STATE: Giu o tram can den khi nguoi van hanh nhac ra
     case OVERLOAD_STATE: {
       conveyorStop();
-      float weight = readWeightAveraged(5);
+      float weight = readWeightAveraged(5, true);
 
       if (millis() - lastOverloadPrint >= OVERLOAD_PRINT_INTERVAL) {
         Serial.print("[QUA TAI] Dang cho lay kien ra thu cong. Khoi luong: ");

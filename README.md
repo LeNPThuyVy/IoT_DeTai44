@@ -240,15 +240,25 @@ py -3.12 scripts/verify_project.py
 - **Hướng dẫn chạy Demo 6 cảnh & Bộ Q&A nghiệm thu:** [`docs/Huong_Dan_Chay_Demo_Va_QA_Nghiem_Thu.md`](docs/Huong_Dan_Chay_Demo_Va_QA_Nghiem_Thu.md)
 - **Slide thuyết trình 12 trang (HTML tự chứa, mở trực tiếp bằng trình duyệt):** [`docs/slides_detai44.html`](docs/slides_detai44.html)
 - **Hướng dẫn ảnh chụp màn hình & CSV bằng chứng demo:** [`docs/images/README.md`](docs/images/README.md)
-- **Video Demo (4–5 phút):** *(Chèn link YouTube Unlisted / Google Drive sau khi nhóm quay hoàn tất)*
+- **Video Demo (6 cảnh E2E — ~6 phút 16 giây, Full HD 1080p):** *(Đã quay cục bộ tại `task/demo_detai44_6scenes.mp4` — upload lên YouTube Unlisted / Google Drive và dán link tại đây trước khi nộp)*
+
+### 📸 Ảnh Chụp Màn Hình Thực Tế Hệ Thống 4 Tầng
+
+| Mạch Wokwi (Tầng 1 — Kiện Nhẹ 300g, Servo 45°, LED Xanh) | Serial Monitor (Tầng 1 & 2 — Wi-Fi, MQTT, Uplink & ECO) |
+| :---: | :---: |
+| ![Wokwi Circuit](docs/images/01_wokwi_circuit.png) | ![Serial Monitor](docs/images/02_serial_monitor.png) |
+
+| Node-RED Flow & MQTT Connected (Tầng 3) | Node-RED Dashboard UI (Tầng 4 — Telemetry & Control) |
+| :---: | :---: |
+| ![Node-RED Flows](docs/images/03_nodered_flows.png) | ![Dashboard UI](docs/images/04_dashboard_ui.png) |
 
 ---
 
 ## ✅ Checklist Trước Khi Demo Nghiệm Thu
 
-- [ ] Chạy `pio run` thành công 0 lỗi (`RAM 13.8%`, `Flash 59.7%`).
-- [ ] Chạy `py -3.12 scripts/verify_project.py` đạt **PASSED** toàn bộ.
-- [ ] Bật mô phỏng Wokwi, xác nhận Serial Monitor báo Wi-Fi + MQTT `THANH CONG!`.
-- [ ] Deploy `middleware/nodered_flows.json`, mở `http://127.0.0.1:1880/ui` thấy `ONLINE` và `IDLE`.
-- [ ] Chạy thử đủ 6 cảnh Demo (Nhẹ `300g`, Nặng `1200g`, Quá tải `5000g` + Rule 1, Downlink đổi ngưỡng `1500g`, Watchdog `OFFLINE`, Chế độ `ECO`).
-- [ ] Lưu ảnh chụp vào `docs/images/` và cập nhật link Video Demo vào README.
+- [x] Chạy `pio run` thành công 0 lỗi (`RAM 13.8%`, `Flash 59.7%`).
+- [x] Chạy `py -3.12 scripts/verify_project.py` đạt **PASSED** toàn bộ.
+- [x] Bật mô phỏng Wokwi, xác nhận Serial Monitor báo Wi-Fi + MQTT `THANH CONG!`.
+- [x] Deploy `middleware/nodered_flows.json`, mở `http://127.0.0.1:1880/ui` thấy `ONLINE` và `IDLE`.
+- [x] Chạy thử đủ 6 cảnh Demo (Nhẹ `300g`, Nặng `1200g`, Quá tải `5000g` + Rule 1, Downlink đổi ngưỡng `1500g`, Watchdog `OFFLINE`, Chế độ `ECO`).
+- [ ] Lưu ảnh chụp vào `docs/images/` *(đã hoàn tất 4/5 ảnh chính; nhóm có thể bổ sung `05_telegram_alert.png` nếu cấu hình BOT_TOKEN)* và cập nhật link Video Demo vào README.
